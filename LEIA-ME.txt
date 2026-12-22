@@ -1,8 +1,9 @@
-GERADOR DE SENSI FF 2026 — PACOTE COMPLETO
+GERADOR DE SENSI FF 2026 — ZIP SEM SUBPASTAS
 
-Este ZIP não tem uma pasta externa: index.html, index-offline.html, LEIA-ME.txt e favicon.svg estão na raiz; CSS, JavaScript e imagens ficam em assets/.
+Todos os arquivos estão na raiz do ZIP. Não há pastas internas.
 
-- Hospedar como site: envie TODOS os itens extraídos e mantenha a pasta assets ao lado do index.html. O index.html é a entrada para hospedagem estática e carrega CSS/JS separados.
-- Abrir com duplo clique sem servidor: use index-offline.html, autocontido.
+- index.html: entrada para hospedagem estática; usa site.css, site.js e as imagens que estão ao lado. Envie todos os arquivos juntos.
+- index-offline.html: versão autocontida para abrir por duplo clique sem servidor.
+- site.css, site.js, imagens e favicon.svg: arquivos separados do site.
 
-Não envie somente um arquivo; preserve esta estrutura.
+Não crie subpastas ao extrair nem envie apenas um arquivo.

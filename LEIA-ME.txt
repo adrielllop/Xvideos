@@ -1,9 +1,13 @@
-GERADOR DE SENSI FF 2026 — ZIP SEM SUBPASTAS
+GERADOR DE SENSI FF 2026 — PACOTE PLANO
 
-Todos os arquivos estão na raiz do ZIP. Não há pastas internas.
+Todos os arquivos do ZIP ficam na raiz. Não há subpastas internas.
 
-- index.html: entrada para hospedagem estática; usa site.css, site.js e as imagens que estão ao lado. Envie todos os arquivos juntos.
-- index-offline.html: versão autocontida para abrir por duplo clique sem servidor.
-- site.css, site.js, imagens e favicon.svg: arquivos separados do site.
+- index.html: entrada para hospedagem estática. Usa site.js, site.css, favicon.svg e as imagens ao lado. Envie todos juntos.
+- index-offline.html: página autocontida para abrir por duplo clique; CSS, JavaScript, logo e artes estão embutidos no próprio HTML.
+- site.js, site.css, favicon.svg e imagens: arquivos separados da versão hospedada.
 
-Não crie subpastas ao extrair nem envie apenas um arquivo.
+A tela de Key precisa de internet. Em hospedagem estática, configure fallback de SPA para index.html nas rotas /privacidade e /termos. A página autocontida também precisa de conexão ao Firebase para validar e ativar Keys; navegadores podem limitar pedidos originados de file://, portanto HTTPS é recomendado.
+
+Somente Keys iniciadas por MESTREXIT- são consultadas. O registro precisa corresponder nos campos code, prefix e generator. Uma Key generated é ativada na primeira entrada por gravação condicional ETag/If-Match, salvando status active, deviceId, activatedAt e expiresAt (nulo para permanente). Keys active exigem o mesmo ID; status paused e prazo expirado são informados, e o contador retorna ao gate quando chega a zero. A Key não é salva no navegador. O deviceId é um ID aleatório persistente do navegador, não um HWID físico; limpar os dados pode gerar outro ID.
+
+A raiz do Firebase tem leitura pública. A ativação também depende de as regras atuais do banco permitirem PUT condicional; este pacote não altera regras. Não abra escrita pública indiscriminada: se o Firebase bloquear a gravação, o site mostrará erro em vez de fingir que ativou.
